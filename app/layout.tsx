@@ -1,16 +1,17 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Noto_Sans_KR, Noto_Serif_KR } from 'next/font/google'
+import { Inter, PT_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const notoSans = Noto_Sans_KR({
-  subsets: ['latin', 'korean'],
-  variable: '--font-noto-sans',
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
 })
 
-const notoSerif = Noto_Serif_KR({
-  subsets: ['latin', 'korean'],
-  variable: '--font-noto-serif',
+const ptSans = PT_Sans({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-pt-sans',
 })
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className="bg-background">
-      <body className={`${notoSans.variable} ${notoSerif.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${ptSans.variable} font-sans antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
