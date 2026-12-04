@@ -25,7 +25,7 @@ const content = {
       { label: '경력', href: '#experience' },
       { label: '프로젝트', href: '#projects' },
       { label: '학력', href: '#education' },
-      { label: '활동', href: '#activities' },
+      { label: '교외 활동', href: '#activities' },
     ],
     eyebrow: '개인 포트폴리오 · 2026',
     title: '김주형',
@@ -38,6 +38,7 @@ const content = {
     focus: '관심 분야',
     focusValue: '수학 · 데이터 · AI 서비스',
     educationLabel: '학력',
+    educationIntro: '수학적 기반과 주요 수강 과목을 소개합니다.',
     educationDegree: '수학 학사 (BSc Mathematics)',
     educationSchool: "King’s College London",
     educationLocation: '런던, 영국',
@@ -45,7 +46,7 @@ const content = {
     courseworkLabel: '주요 수강 과목',
     coursework: '해석학 · 확률과 통계 · 이산수학 · Python을 활용한 수치 및 계산 방법',
     experienceLabel: '경력',
-    experienceTitle: '실무 경험',
+    experienceTitle: '경력',
     experienceIntro: '통역과 마케팅 현장에서 쌓은 경험을 소개합니다.',
     experience: [
       {
@@ -69,8 +70,8 @@ const content = {
       },
     ] satisfies Entry[],
     projectsLabel: '프로젝트',
-    projectsTitle: '직접 만든 것들',
-    projectsIntro: 'AI 영상 생성부터 실시간 항공 데이터까지, 문제를 작동하는 제품으로 구현했습니다.',
+    projectsTitle: '프로젝트',
+    projectsIntro: 'AI 영상 생성부터 실시간 항공 데이터까지, 문제를 작동하는 제품으로 구현했습니다.',
     projects: [
       {
         name: 'VidTalk',
@@ -92,14 +93,14 @@ const content = {
       },
     ] satisfies Project[],
     skillsLabel: '기술 및 자격',
-    skillsTitle: '기술 스택',
+    skillsTitle: '기술 및 자격증',
     skills: [
       { label: '기술', value: 'Python · Pandas · SQL · MongoDB · Vertex AI · Google Cloud Storage · REST API · JSON · PWA · Web Push · Microsoft Excel' },
       { label: '자격증', value: 'SQLD (SQL 개발자) · 한국데이터산업진흥원 · 2025년 12월' },
       { label: '영어', value: 'TOEIC 970/990 · OPIc Advanced Low · 2026년 6월' },
     ],
     activitiesLabel: '리더십 및 활동',
-    activitiesTitle: '함께한 활동',
+    activitiesTitle: '교외 활동',
     activities: [
       {
         role: '회장',
@@ -121,13 +122,13 @@ const content = {
   },
   en: {
     nav: [
-      { label: 'Experience', href: '#experience' },
+      { label: 'Work Experience', href: '#experience' },
       { label: 'Projects', href: '#projects' },
       { label: 'Education', href: '#education' },
-      { label: 'Activities', href: '#activities' },
+      { label: 'Extracurricular Activities', href: '#activities' },
     ],
     eyebrow: 'PERSONAL PORTFOLIO · 2026',
-    title: 'Juhyeong Kim',
+    title: 'Juhyeong Andrew Kim',
     englishName: 'JUHYEONG KIM',
     lead: 'Connecting mathematical thinking with technology.',
     intro:
@@ -136,7 +137,8 @@ const content = {
     based: 'Seoul, South Korea',
     focus: 'FOCUS',
     focusValue: 'Mathematics · Data · AI Products',
-    educationLabel: 'EDUCATION',
+    educationLabel: 'Education',
+    educationIntro: 'Mathematical foundations and selected coursework.',
     educationDegree: 'BSc Mathematics',
     educationSchool: "King’s College London",
     educationLocation: 'London, UK',
@@ -144,7 +146,7 @@ const content = {
     courseworkLabel: 'RELEVANT COURSEWORK',
     coursework: 'Analysis · Probability and Statistics · Discrete Mathematics · Numerical and Computational Methods with Python',
     experienceLabel: 'EXPERIENCE',
-    experienceTitle: 'Where I’ve worked',
+    experienceTitle: 'Work Experience',
     experienceIntro: 'Experience across interpretation and marketing.',
     experience: [
       {
@@ -168,12 +170,12 @@ const content = {
       },
     ] satisfies Entry[],
     projectsLabel: 'PROJECTS',
-    projectsTitle: 'Selected work',
+    projectsTitle: 'Projects',
     projectsIntro: 'From AI video generation to live flight data, turning problems into working products.',
     projects: [
       {
         name: 'VidTalk',
-        category: 'AI Video Generation Service',
+        category: 'AI Video Generation with Chat Service',
         period: 'December 2025 – September 2026',
         description: [
           'Integrated Google Cloud Vertex AI’s Veo model to generate videos from user prompts and stored outputs in Google Cloud Storage.',
@@ -191,14 +193,14 @@ const content = {
       },
     ] satisfies Project[],
     skillsLabel: 'TECHNICAL SKILLS & CERTIFICATIONS',
-    skillsTitle: 'Tools & credentials',
+    skillsTitle: 'Technical Skills & Certifications',
     skills: [
       { label: 'Technical', value: 'Python · Pandas · SQL · MongoDB · Vertex AI · Google Cloud Storage · REST APIs · JSON · PWA · Web Push · Microsoft Excel' },
       { label: 'Certification', value: 'SQLD (SQL Developer) · Korea Data Agency · December 2025' },
       { label: 'English', value: 'TOEIC 970/990 · OPIc Advanced Low · June 2026' },
     ],
     activitiesLabel: 'LEADERSHIP & ACTIVITIES',
-    activitiesTitle: 'Beyond the classroom',
+    activitiesTitle: 'Extracurricular Activities',
     activities: [
       {
         role: 'President',
@@ -220,10 +222,9 @@ const content = {
   },
 } satisfies Record<Language, Record<string, unknown>>
 
-function SectionHeading({ eyebrow, title, intro, id }: { eyebrow: string; title: string; intro?: string; id?: string }) {
+function SectionHeading({ title, intro, id }: { title: string; intro?: string; id?: string }) {
   return (
     <div className="section-heading">
-      <p className="eyebrow font-mono">{eyebrow}</p>
       <h2 className="font-serif" id={id}>{title}</h2>
       {intro && <p className="section-intro">{intro}</p>}
     </div>
@@ -259,7 +260,7 @@ export function Portfolio() {
   return (
     <div className="portfolio-shell font-sans">
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Juhyeong Kim home">JK<span>.</span></a>
+        <a className="wordmark" href="#top" aria-label="Juhyeong Andrew Kim home">Juhyeong Andrew Kim</a>
         <nav className="main-nav" aria-label={language === 'ko' ? '주요 메뉴' : 'Main navigation'}>
           {copy.nav.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         </nav>
@@ -308,31 +309,34 @@ export function Portfolio() {
         </section>
 
         <section className="content-section education-section" id="education" aria-labelledby="education-title">
-          <SectionHeading eyebrow={copy.educationLabel} title={copy.educationLabel} id="education-title" />
-          <div className="education-content">
-            <div className="education-topline">
-              <div>
-                <h3>{copy.educationDegree}</h3>
-                <p className="organization">{copy.educationSchool} <span className="muted">· {copy.educationLocation}</span></p>
+          <SectionHeading title={copy.educationLabel} intro={copy.educationIntro} id="education-title" />
+          <div className="section-body">
+            <article className="timeline-item education-item">
+              <div className="timeline-meta">
+                <p className="period font-mono">{copy.educationPeriod}</p>
+                <p className="muted">{copy.educationLocation}</p>
               </div>
-              <p className="period font-mono">{copy.educationPeriod}</p>
-            </div>
-            <div className="coursework">
-              <p className="eyebrow font-mono">{copy.courseworkLabel}</p>
-              <p>{copy.coursework}</p>
-            </div>
+              <div className="timeline-content">
+                <h3>{copy.educationDegree}</h3>
+                <p className="organization">{copy.educationSchool}</p>
+                <div className="coursework">
+                  <p className="eyebrow font-mono">{copy.courseworkLabel}</p>
+                  <p>{copy.coursework}</p>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
         <section className="content-section" id="experience" aria-labelledby="experience-title">
-          <SectionHeading eyebrow={copy.experienceLabel} title={copy.experienceTitle} intro={copy.experienceIntro} id="experience-title" />
+          <SectionHeading title={copy.experienceTitle} intro={copy.experienceIntro} id="experience-title" />
           <div className="section-body">
             {copy.experience.map((item) => <ExperienceItem key={item.role} item={item} />)}
           </div>
         </section>
 
         <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
-          <SectionHeading eyebrow={copy.projectsLabel} title={copy.projectsTitle} intro={copy.projectsIntro} id="projects-title" />
+          <SectionHeading title={copy.projectsTitle} intro={copy.projectsIntro} id="projects-title" />
           <div className="section-body project-list">
             {copy.projects.map((project) => (
               <article className="project-item" key={project.name}>
@@ -352,7 +356,7 @@ export function Portfolio() {
         </section>
 
         <section className="content-section skills-section" aria-labelledby="skills-title">
-          <SectionHeading eyebrow={copy.skillsLabel} title={copy.skillsTitle} id="skills-title" />
+          <SectionHeading title={copy.skillsTitle} id="skills-title" />
           <div className="section-body skill-list">
             {copy.skills.map((skill) => (
               <div className="skill-row" key={skill.label}>
@@ -364,12 +368,21 @@ export function Portfolio() {
         </section>
 
         <section className="content-section activities-section" id="activities" aria-labelledby="activities-title">
-          <SectionHeading eyebrow={copy.activitiesLabel} title={copy.activitiesTitle} id="activities-title" />
+          <SectionHeading title={copy.activitiesTitle} id="activities-title" />
           <div className="section-body activity-list">
             {copy.activities.map((item) => <ExperienceItem key={item.role} item={item} />)}
           </div>
         </section>
       </main>
+
+      <button
+        className="back-to-top"
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label={language === 'ko' ? '맨 위로 이동' : 'Back to top'}
+      >
+        <span aria-hidden="true">↑</span>
+      </button>
 
       <footer className="site-footer">
         <p>{copy.footer}</p>

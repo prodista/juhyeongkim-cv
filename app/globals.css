@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
@@ -7,9 +8,9 @@
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
-  --font-sans: var(--font-noto-sans);
-  --font-serif: var(--font-noto-serif);
-  --font-mono: var(--font-noto-sans);
+  --font-sans: var(--font-inter), "Noto Sans KR", sans-serif;
+  --font-serif: var(--font-inter), "Noto Sans KR", sans-serif;
+  --font-mono: var(--font-inter), "Noto Sans KR", sans-serif;
 }
 
 :root {
@@ -17,7 +18,7 @@
   --background: #f3f6f3;
   --foreground: #1b302b;
   --muted-foreground: #687973;
-  --primary: #397365;
+  --primary: #a4471c;
   --page-width: 1120px;
 }
 
@@ -59,6 +60,7 @@ button {
 
 .site-header {
   min-height: 86px;
+  font-family: var(--font-inter), "Noto Sans KR", sans-serif;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -66,14 +68,10 @@ button {
 }
 
 .wordmark {
-  font-family: var(--font-noto-serif), serif;
+  font-family: var(--font-inter), "Noto Sans KR", sans-serif;
   font-size: 23px;
   font-weight: 600;
-  letter-spacing: -0.08em;
-}
-
-.wordmark span {
-  color: var(--primary);
+  letter-spacing: -0.04em;
 }
 
 .main-nav {
@@ -145,6 +143,7 @@ button {
 
 .hero h1 {
   margin: 0;
+  font-family: var(--font-inter), "Noto Sans KR", sans-serif;
   font-size: clamp(72px, 10vw, 132px);
   font-weight: 500;
   letter-spacing: -0.09em;
@@ -210,6 +209,10 @@ button {
   font-size: 11px;
 }
 
+.hero-aside .email-address.font-mono {
+  font-family: var(--font-pt-sans), sans-serif;
+}
+
 .content-section {
   display: grid;
   grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.65fr);
@@ -220,7 +223,8 @@ button {
 }
 
 .section-heading h2 {
-  margin: 12px 0 0;
+  margin: 0;
+  font-family: var(--font-inter), "Noto Sans KR", sans-serif;
   font-size: clamp(29px, 3.2vw, 42px);
   font-weight: 500;
   letter-spacing: -0.065em;
@@ -236,19 +240,17 @@ button {
   line-height: 1.8;
 }
 
-.section-body,
-.education-content {
+.content-section#experience .section-intro {
+  display: flex;
+  width: 272px;
+  max-width: 100%;
+  letter-spacing: -0.004em;
+}
+
+.section-body {
   min-width: 0;
 }
 
-.education-topline {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.education-topline h3,
 .timeline-content h3,
 .skill-row h3 {
   margin: 0;
@@ -271,7 +273,7 @@ button {
 .period {
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -309,7 +311,12 @@ button {
   gap: 5px;
 }
 
-.timeline-meta .muted,
+.timeline-meta .muted {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .project-category {
   margin: 0;
   font-size: 11px;
@@ -324,6 +331,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  list-style: disc;
   margin: 14px 0 0;
   padding: 0 0 0 17px;
   color: var(--muted-foreground);
@@ -345,6 +353,7 @@ button {
 
 .project-content h3 {
   margin: -5px 0 0;
+  font-family: var(--font-inter), "Noto Sans KR", sans-serif;
   font-size: 24px;
   font-weight: 500;
   letter-spacing: -0.055em;
@@ -408,6 +417,31 @@ button {
 .site-footer span {
   font-size: 9px;
   letter-spacing: 0.08em;
+}
+
+.back-to-top {
+  position: fixed;
+  right: max(18px, calc((100vw - var(--page-width)) / 2));
+  bottom: 18px;
+  z-index: 5;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--primary);
+  padding: 0;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.back-to-top:hover {
+  background: var(--primary);
+  color: var(--background);
 }
 
 :focus-visible {
@@ -474,7 +508,7 @@ button {
   }
 
   .section-heading h2 {
-    margin-top: 8px;
+    margin-top: 0;
     font-size: 32px;
   }
 
@@ -492,11 +526,6 @@ button {
   .timeline-meta,
   .project-meta {
     gap: 2px;
-  }
-
-  .education-topline {
-    flex-direction: column;
-    gap: 8px;
   }
 
   .coursework {
