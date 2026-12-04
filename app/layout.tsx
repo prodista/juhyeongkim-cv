@@ -4,12 +4,12 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 const notoSans = Noto_Sans_KR({
-  subsets: ['latin', 'korean'],
+  subsets: ['latin'],
   variable: '--font-noto-sans',
 })
 
 const notoSerif = Noto_Serif_KR({
-  subsets: ['latin', 'korean'],
+  subsets: ['latin'],
   variable: '--font-noto-serif',
 })
 

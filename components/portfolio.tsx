@@ -115,7 +115,8 @@ const content = {
       },
     ] satisfies Entry[],
     footer: '읽어주셔서 감사합니다.',
-    emailLabel: '이메일 보내기',
+    emailLabel: '이메일',
+    phoneLabel: '전화번호',
     locationLabel: '위치',
   },
   en: {
@@ -213,16 +214,17 @@ const content = {
       },
     ] satisfies Entry[],
     footer: 'Thanks for stopping by.',
-    emailLabel: 'Send an email',
+    emailLabel: 'EMAIL',
+    phoneLabel: 'PHONE',
     locationLabel: 'LOCATION',
   },
 } satisfies Record<Language, Record<string, unknown>>
 
-function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
+function SectionHeading({ eyebrow, title, intro, id }: { eyebrow: string; title: string; intro?: string; id?: string }) {
   return (
     <div className="section-heading">
       <p className="eyebrow font-mono">{eyebrow}</p>
-      <h2 className="font-serif">{title}</h2>
+      <h2 className="font-serif" id={id}>{title}</h2>
       {intro && <p className="section-intro">{intro}</p>}
     </div>
   )
@@ -294,16 +296,23 @@ export function Portfolio() {
               <span className="eyebrow font-mono">{copy.focus}</span>
               <span>{copy.focusValue}</span>
             </div>
-            <a className="email-address font-mono" href="mailto:ndrwkm01@gmail.com">ndrwkm01@gmail.com</a>
+            <div className="aside-row">
+              <span className="eyebrow font-mono">{copy.emailLabel}</span>
+              <a className="email-address font-mono" href="mailto:ndrwkm01@gmail.com">ndrwkm01@gmail.com</a>
+            </div>
+            <div className="aside-row">
+              <span className="eyebrow font-mono">{copy.phoneLabel}</span>
+              <a className="phone-number font-mono" href="tel:+82109493361">010-9493-0361</a>
+            </div>
           </aside>
         </section>
 
         <section className="content-section education-section" id="education" aria-labelledby="education-title">
-          <SectionHeading eyebrow={copy.educationLabel} title={copy.educationLabel} />
+          <SectionHeading eyebrow={copy.educationLabel} title={copy.educationLabel} id="education-title" />
           <div className="education-content">
             <div className="education-topline">
               <div>
-                <h3 id="education-title">{copy.educationDegree}</h3>
+                <h3>{copy.educationDegree}</h3>
                 <p className="organization">{copy.educationSchool} <span className="muted">· {copy.educationLocation}</span></p>
               </div>
               <p className="period font-mono">{copy.educationPeriod}</p>
@@ -316,14 +325,14 @@ export function Portfolio() {
         </section>
 
         <section className="content-section" id="experience" aria-labelledby="experience-title">
-          <SectionHeading eyebrow={copy.experienceLabel} title={copy.experienceTitle} intro={copy.experienceIntro} />
+          <SectionHeading eyebrow={copy.experienceLabel} title={copy.experienceTitle} intro={copy.experienceIntro} id="experience-title" />
           <div className="section-body">
             {copy.experience.map((item) => <ExperienceItem key={item.role} item={item} />)}
           </div>
         </section>
 
         <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
-          <SectionHeading eyebrow={copy.projectsLabel} title={copy.projectsTitle} intro={copy.projectsIntro} />
+          <SectionHeading eyebrow={copy.projectsLabel} title={copy.projectsTitle} intro={copy.projectsIntro} id="projects-title" />
           <div className="section-body project-list">
             {copy.projects.map((project) => (
               <article className="project-item" key={project.name}>
@@ -343,7 +352,7 @@ export function Portfolio() {
         </section>
 
         <section className="content-section skills-section" aria-labelledby="skills-title">
-          <SectionHeading eyebrow={copy.skillsLabel} title={copy.skillsTitle} />
+          <SectionHeading eyebrow={copy.skillsLabel} title={copy.skillsTitle} id="skills-title" />
           <div className="section-body skill-list">
             {copy.skills.map((skill) => (
               <div className="skill-row" key={skill.label}>
@@ -355,7 +364,7 @@ export function Portfolio() {
         </section>
 
         <section className="content-section activities-section" id="activities" aria-labelledby="activities-title">
-          <SectionHeading eyebrow={copy.activitiesLabel} title={copy.activitiesTitle} />
+          <SectionHeading eyebrow={copy.activitiesLabel} title={copy.activitiesTitle} id="activities-title" />
           <div className="section-body activity-list">
             {copy.activities.map((item) => <ExperienceItem key={item.role} item={item} />)}
           </div>

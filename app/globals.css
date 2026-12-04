@@ -202,9 +202,10 @@ button {
   font-size: 9px;
 }
 
-.email-address {
+.email-address,
+.phone-number {
   width: fit-content;
-  margin-top: 4px;
+  margin-top: 0;
   color: var(--primary);
   font-size: 11px;
 }
